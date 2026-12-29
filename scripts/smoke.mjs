@@ -20,17 +20,26 @@ try {
   });
   const response = await page.goto(base);
   assert.equal(response.status(), 200);
-  const cards = await page.locator('main a').evaluateAll(links => links.map(link => ({
-    url: link.href, image: link.querySelector('img')?.naturalWidth, title: link.querySelector('h2')?.textContent
+  const cards = await page.locator('.gallery a').evaluateAll(links => links.map(link => ({
+    url: link.href, image: link.querySelector('img')?.naturalWidth, title: link.querySelector('h3')?.textContent
   })));
-  for (const slug of ['sand', 'ray', 'chip8', 'inspector', 'playground']) {
+  const projects = [
+    'moving', 'physics', 'goldberg', 'logistics', 'ct', 'vision', 'maker', 'gripper',
+    'sand', 'ray', 'chip8', 'inspector', 'playground'
+  ];
+  assert.equal(cards.length, projects.length, '누락 또는 중복된 실험 카드가 있습니다.');
+  for (const slug of projects) {
     const card = cards.find(item => item.url === `https://christian289-playground.github.io/dotnetwasm-${slug}/`);
     assert.ok(card?.title && card.image > 0, `${slug} 링크 또는 표지 로드 실패`);
   }
-  console.log('✓ 독립 사이트 링크 및 표지 5개');
+  console.log(`✓ 독립 사이트 링크 및 표지 ${cards.length}개`);
   for (const width of [390, 768, 1366]) {
     await page.setViewportSize({ width, height: 820 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px 가로 넘침`);
+    const clipped = await page.locator('.gallery h3').evaluateAll(titles => titles
+      .filter(title => title.scrollWidth > title.clientWidth)
+      .map(title => title.textContent));
+    assert.deepEqual(clipped, [], `${width}px 카드 제목 잘림`);
     console.log(`✓ ${width}px 화면`);
   }
   assert.deepEqual(errors, []);
