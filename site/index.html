@@ -16,6 +16,7 @@
       <nav aria-label="실험 분류">
         <a href="#simulation">설계와 시뮬레이션</a>
         <a href="#tools">그래픽과 개발 도구</a>
+        <a href="#notes">개발 노트</a>
       </nav>
       <a class="source" href="https://github.com/christian289-playground/dotnetwasm-toy" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.71.07-.7.07-.7 1.17.08 1.79 1.19 1.79 1.19 1.04 1.78 2.73 1.27 3.4.98.1-.75.4-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.12-.12-.3-.52-1.49.12-3.09 0 0 .98-.31 3.19 1.19a11.17 11.17 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.65 1.6.25 2.79.13 3.09a4.48 4.48 0 0 1 1.2 3.12c0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .32.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
@@ -86,6 +87,70 @@
         <div><h3>C# 플레이그라운드</h3><p>코드를 작성하고 실행 결과를 바로 확인하세요.</p></div>
       </a>
     </div>
+    <section class="notes" aria-labelledby="notes">
+      <h2 id="notes">개발 노트</h2>
+      <div class="rendering">
+        <div>
+          <h3>3D는 무엇으로 그리나요?</h3>
+          <p>설계와 시뮬레이션 8개는 <strong>Three.js의 WebGLRenderer</strong>로 그립니다.
+            브라우저의 WebGL 2를 통해 카메라, 조명, 재질을 적용합니다.
+            Blazor는 쓰지 않고 .NET 11에서 계산한 결과를 JavaScript로 화면에 반영합니다.</p>
+          <p>예를 들어 맞춤 제작소에서 물병에 맞춰 컵 홀더를 만들면, 아래 세 단계가 이어집니다.</p>
+        </div>
+        <ol>
+          <li><strong>모형 읽기</strong> <span>SimReady</span>
+            <p>Three.js의 <code>GLTFLoader</code>와 <code>MeshoptDecoder</code>로 압축된 GLB를 열고 물병의 크기를 구합니다.</p></li>
+          <li><strong>치수 계산과 형상 생성</strong> <span>C# · Sculta</span>
+            <p>C#이 지름과 여유 간격으로 설계 치수를 계산합니다. Rust로 만든 Sculta가 WebAssembly에서 삽입 공간과 나사 구멍을 깎아 입체를 만듭니다.</p></li>
+          <li><strong>화면에 그리기</strong> <span>Three.js</span>
+            <p>물병과 홀더를 같은 장면에 배치합니다. 시점을 돌릴 때는 카메라만 움직이고, 설계 치수가 바뀔 때 형상을 다시 만듭니다.</p></li>
+        </ol>
+      </div>
+
+      <div class="notebook">
+        <details open>
+          <summary>목록 페이지가 가벼운 이유</summary>
+          <p>이 저장소는 실험을 실행하지 않습니다. <a href="https://github.com/christian289-playground/dotnetwasm-toy/blob/master/site/index.html">목록 HTML</a>과 CSS, 미리 만든 표지만 전송합니다.
+            카드를 열어야 해당 앱의 런타임과 모델을 받습니다. 그래서 모래를 그리러 온 사람이 C# 컴파일러까지 내려받을 필요가 없습니다.</p>
+          <p>표지는 실시간 3D 화면이 아닙니다. <code>CSS Grid</code>로 넓은 화면의 첫 두 카드를 크게 배치하고, 화면이 좁아지면 두 열에서 한 열로 바꿉니다.
+            분류 이동과 이 노트의 펼치기 기능도 별도 스크립트 없이 HTML로 동작합니다.</p>
+        </details>
+        <details>
+          <summary>레이 트레이서도 WebGL을 쓰나요?</summary>
+          <p>레이 트레이서는 C#이 카메라에서 광선을 쏘고 반사와 굴절을 따라가며 픽셀 색을 계산합니다.
+            모래와 CHIP-8도 C#이 한 화면 분량의 색을 결정합니다. 세 앱은 완성한 RGBA 버퍼를 JavaScript에서 <code>ImageData</code>로 읽어 2D 캔버스에 한 번에 그립니다.</p>
+          <p>픽셀마다 C#과 JavaScript를 오가는 비용을 피하는 방식입니다. 레이 트레이서에서는 같은 장면을 인터프리터와 사전 컴파일(AOT)로 렌더링해 같은 기기에서 계산 속도를 비교할 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>계산과 파일 처리는 어디서 하나요?</summary>
+          <p>앱은 <code>Microsoft.NET.Sdk.WebAssembly</code>로 빌드합니다. JavaScript가 .NET 런타임을 시작하고 <code>JSExport</code>로 공개한 C# 메서드를 호출합니다.
+            예를 들어 DLL 분석기는 파일을 업로드하거나 실행하지 않고 브라우저 메모리에서 메타데이터만 읽습니다.</p>
+          <p>플레이그라운드는 별도 웹 작업자에서 Roslyn으로 코드를 컴파일합니다. 무한 반복에 빠지면 작업자를 종료해 화면을 계속 쓸 수 있습니다.
+            작업자는 보안 격리 장치가 아니므로 직접 작성했거나 내용을 이해한 코드만 실행하세요.</p>
+        </details>
+        <details>
+          <summary>목록을 어떻게 빌드하고 배포하나요?</summary>
+          <p>목록과 13개 앱은 각각 독립적인 GitHub Pages 사이트입니다. 목록 저장소를 내려받은 뒤 Node.js 24.2 이상과 Chrome이 설치된 환경에서 실행합니다.</p>
+          <pre><code>npm ci --ignore-scripts
+npm run build
+npm test
+npm start</code></pre>
+          <p><code>site/</code>를 <code>artifacts/site/</code>에 복사하고, 실제 주소와 같은 <code>/dotnetwasm-toy/</code> 아래에서 확인합니다.
+            로컬 미리보기의 카드도 공개 앱으로 연결됩니다.</p>
+          <p><a href="https://github.com/christian289-playground/dotnetwasm-toy/blob/master/scripts/smoke.mjs">자동 검사</a>는 링크와 표지, 리소스 오류, 390·768·1366px에서 잘리는 내용을 확인합니다.
+            <a href="https://github.com/christian289-playground/dotnetwasm-toy/actions/workflows/pages.yml">GitHub Actions</a>는 검사를 통과한 목록을 배포합니다.
+            원격 앱의 실제 동작은 각 저장소에서 별도로 검증합니다.</p>
+        </details>
+        <details>
+          <summary>실험 결과를 어디까지 믿을 수 있나요?</summary>
+          <p>화면에 보이는 삼각형을 모두 충돌 계산에 쓰지는 않습니다. 물리 실험실은 물체를 구·원통 등으로 근사하고,
+            이삿짐 시뮬레이터는 일정한 간격으로 위치와 회전을 탐색합니다. 경로를 찾지 못했다고 해서 반드시 통과할 수 없다는 뜻은 아닙니다.</p>
+          <p>CT는 가정한 물성을 쓰는 산업 교육용 모형입니다. 맞춤 제작소의 치수 검사도 프린터의 수축이나 실제 하중까지 보증하지 않습니다.
+            브라우저의 WebGL 2 지원 여부와 기기의 메모리·그래픽 성능에 따라 처리 속도와 표시 품질이 달라집니다.</p>
+        </details>
+      </div>
+      <a class="back" href="#topbar">맨 위로 ↑</a>
+    </section>
     <footer>
       <span>.NET 11 · WebAssembly</span>
       <span>3D 모델링 <a href="https://github.com/wrong-nebula/sculta">Sculta</a> ·
