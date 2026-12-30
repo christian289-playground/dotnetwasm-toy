@@ -20,9 +20,10 @@ try {
   });
   const response = await page.goto(base);
   assert.equal(response.status(), 200);
-  const cards = await page.locator('.gallery a').evaluateAll(links => links.map(link => ({
-    url: link.href, image: link.querySelector('img')?.naturalWidth, title: link.querySelector('h3')?.textContent
-  })));
+  const cards = await page.locator('.gallery article').evaluateAll(articles => articles.map(card => {
+    const link = card.querySelector('.launch');
+    return { url: link?.href, image: card.querySelector('img')?.naturalWidth, title: link?.textContent };
+  }));
   const projects = [
     'moving', 'physics', 'goldberg', 'logistics', 'ct', 'vision', 'maker', 'gripper',
     'sand', 'ray', 'chip8', 'inspector', 'playground'
@@ -40,6 +41,15 @@ try {
       .filter(title => title.scrollWidth > title.clientWidth)
       .map(title => title.textContent));
     assert.deepEqual(clipped, [], `${width}px 카드 제목 잘림`);
+    const blocked = await page.locator('.gallery img, .gallery .wiki, .gallery p a').evaluateAll(elements =>
+      elements.flatMap(el => {
+        el.scrollIntoView({ block: 'center' });
+        const r = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest('a');
+        const expected = el.matches('img') ? el.closest('article').querySelector('.launch') : el;
+        return hit === expected ? [] : [expected.href];
+      }));
+    assert.deepEqual(blocked, [], `${width}px 실험 실행 또는 용어 링크 가림`);
     console.log(`✓ ${width}px 화면`);
   }
   assert.deepEqual(errors, []);

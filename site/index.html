@@ -26,83 +26,130 @@
   </header>
   <main>
     <div class="headline">
-      <h1>브라우저 속 <span>.NET</span> 실험실</h1>
-      <p>Blazor 없이 C#과 WebAssembly로 만든 13가지 실험을 직접 실행해 보세요.</p>
-      <small>이 페이지는 <span>AI</span>로 만들었습니다.</small>
+      <h1>브라우저 속 <a href="https://dotnet.microsoft.com/ko-kr/download/dotnet/11.0" title=".NET 11 SDK 및 런타임 다운로드">.NET</a> 실험실</h1>
+      <p><a href="https://learn.microsoft.com/ko-kr/aspnet/core/blazor/?view=aspnetcore-11.0">Blazor</a> 없이 <a href="https://ko.wikipedia.org/wiki/C_샤프">C#</a>과 <a href="https://ko.wikipedia.org/wiki/웹어셈블리">WebAssembly</a>로 만든 13가지 실험을 직접 실행해 보세요.</p>
+      <small>이 페이지는 <a href="https://ko.wikipedia.org/wiki/인공지능">AI</a>로 만들었습니다.</small>
     </div>
     <h2 id="simulation">설계와 시뮬레이션 <span>08</span></h2>
     <div class="gallery">
-      <a href="https://christian289-playground.github.io/dotnetwasm-moving/">
+      <article>
         <img src="./art/moving.png" alt="" width="360" height="144">
-        <div><h3>이삿짐 시뮬레이터</h3><p>가구를 돌려 좁은 복도와 출입문을 통과하세요.</p></div>
-      </a>
-      <a href="https://christian289-playground.github.io/dotnetwasm-physics/">
+        <div>
+          <h3><a class="launch" href="https://christian289-playground.github.io/dotnetwasm-moving/">이삿짐 시뮬레이터</a></h3>
+          <p>가구를 돌려 좁은 복도와 출입문을 통과하세요.</p>
+        </div>
+      </article>
+      <article>
         <img src="./art/physics.png" alt="" width="360" height="144">
-        <div><h3>물리 실험실</h3><p>중력과 마찰을 바꿔 물체의 움직임을 비교하세요.</p></div>
-      </a>
-      <a href="https://christian289-playground.github.io/dotnetwasm-goldberg/">
+        <div>
+          <h3><a class="launch" href="https://christian289-playground.github.io/dotnetwasm-physics/">물리 실험실</a></h3>
+          <p><a href="https://ko.wikipedia.org/wiki/중력">중력</a>과 <a href="https://ko.wikipedia.org/wiki/마찰력">마찰</a>을 바꿔 물체의 움직임을 비교하세요.</p>
+        </div>
+      </article>
+      <article>
         <img src="./art/goldberg.png" alt="" width="240" height="120">
-        <div><h3>골드버그 장치</h3><p>공 하나로 연쇄 작동을 일으켜 서랍을 열어 보세요.</p></div>
-      </a>
-      <a href="https://christian289-playground.github.io/dotnetwasm-logistics/">
+        <div>
+          <h3><a class="launch" href="https://christian289-playground.github.io/dotnetwasm-goldberg/">골드버그 장치</a>
+            <a class="wiki" href="https://ko.wikipedia.org/wiki/루브_골드버그_장치" aria-label="골드버그 장치 위키백과">위키</a></h3>
+          <p>공 하나로 연쇄 작동을 일으켜 서랍을 열어 보세요.</p>
+        </div>
+      </article>
+      <article>
         <img src="./art/logistics.png" alt="" width="240" height="120">
-        <div><h3>물류센터 자동화 시뮬레이터</h3><p>센서를 배치하고 C#으로 물품을 분류해 보세요.</p></div>
-      </a>
-      <a href="https://christian289-playground.github.io/dotnetwasm-gripper/">
+        <div>
+          <h3><a class="launch" href="https://christian289-playground.github.io/dotnetwasm-logistics/">물류센터 자동화 시뮬레이터</a></h3>
+          <p><a href="https://ko.wikipedia.org/wiki/센서">센서</a>를 배치하고 C#으로 물품을 분류해 보세요.</p>
+        </div>
+      </article>
+      <article>
         <img src="./art/gripper.png" alt="" width="240" height="120">
-        <div><h3>로봇 그리퍼 설계 대회</h3><p>집게 하나로 얼마나 많은 물건을 옮길 수 있을까요?</p></div>
-      </a>
-      <a href="https://christian289-playground.github.io/dotnetwasm-ct/">
+        <div>
+          <h3><a class="launch" href="https://christian289-playground.github.io/dotnetwasm-gripper/">로봇 그리퍼 설계 대회</a>
+            <a class="wiki" href="https://en.wikipedia.org/wiki/Robot_end_effector" hreflang="en" aria-label="로봇 그리퍼 위키백과 (영어)">위키</a></h3>
+          <p>집게 하나로 얼마나 많은 물건을 옮길 수 있을까요?</p>
+        </div>
+      </article>
+      <article>
         <img src="./art/ct.png" alt="" width="240" height="120">
-        <div><h3>3D CT 촬영 시뮬레이터</h3><p>가상 X선으로 부품을 촬영하고 단면을 복원하세요.</p></div>
-      </a>
-      <a href="https://christian289-playground.github.io/dotnetwasm-vision/">
+        <div>
+          <h3><a class="launch" href="https://christian289-playground.github.io/dotnetwasm-ct/">3D CT 촬영 시뮬레이터</a>
+            <a class="wiki" href="https://ko.wikipedia.org/wiki/컴퓨터_단층촬영" aria-label="CT 촬영 위키백과">위키</a></h3>
+          <p>가상 <a href="https://ko.wikipedia.org/wiki/엑스선">X선</a>으로 부품을 촬영하고 단면을 복원하세요.</p>
+        </div>
+      </article>
+      <article>
         <img src="./art/vision.png" alt="" width="240" height="120">
-        <div><h3>머신비전 합성 데이터 생성기</h3><p>결함을 심은 부품의 검사 이미지와 정답을 만드세요.</p></div>
-      </a>
-      <a href="https://christian289-playground.github.io/dotnetwasm-maker/">
+        <div>
+          <h3><a class="launch" href="https://christian289-playground.github.io/dotnetwasm-vision/">머신비전 합성 데이터 생성기</a>
+            <a class="wiki" href="https://ko.wikipedia.org/wiki/머신_비전" aria-label="머신비전 위키백과">위키</a></h3>
+          <p>결함을 심은 부품의 검사 이미지와 정답을 만드세요.</p>
+        </div>
+      </article>
+      <article>
         <img src="./art/maker.png" alt="" width="240" height="120">
-        <div><h3>3D 프린팅 맞춤 제작소</h3><p>물건에 맞는 거치대를 설계하고 출력 파일을 받으세요.</p></div>
-      </a>
+        <div>
+          <h3><a class="launch" href="https://christian289-playground.github.io/dotnetwasm-maker/">3D 프린팅 맞춤 제작소</a>
+            <a class="wiki" href="https://ko.wikipedia.org/wiki/3차원_인쇄" aria-label="3D 프린팅 위키백과">위키</a></h3>
+          <p>물건에 맞는 거치대를 설계하고 출력 파일을 받으세요.</p>
+        </div>
+      </article>
     </div>
     <h2 id="tools">그래픽과 개발 도구 <span>05</span></h2>
     <div class="gallery">
-      <a href="https://christian289-playground.github.io/dotnetwasm-sand/">
+      <article>
         <img src="./art/sand.png" alt="" width="360" height="144">
-        <div><h3>모래 시뮬레이션</h3><p>모래를 쌓고 물을 부어 작은 지형을 만들어 보세요.</p></div>
-      </a>
-      <a href="https://christian289-playground.github.io/dotnetwasm-ray/">
+        <div>
+          <h3><a class="launch" href="https://christian289-playground.github.io/dotnetwasm-sand/">모래 시뮬레이션</a></h3>
+          <p>모래를 쌓고 물을 부어 작은 지형을 만들어 보세요.</p>
+        </div>
+      </article>
+      <article>
         <img src="./art/ray.webp" alt="" width="1080" height="432">
-        <div><h3>레이 트레이서</h3><p>시점을 바꿔 빛의 반사와 그림자를 살펴보세요.</p></div>
-      </a>
-      <a href="https://christian289-playground.github.io/dotnetwasm-chip8/">
+        <div>
+          <h3><a class="launch" href="https://christian289-playground.github.io/dotnetwasm-ray/">레이 트레이서</a>
+            <a class="wiki" href="https://ko.wikipedia.org/wiki/광선_추적" aria-label="레이 트레이싱 위키백과">위키</a></h3>
+          <p>시점을 바꿔 빛의 반사와 그림자를 살펴보세요.</p>
+        </div>
+      </article>
+      <article>
         <img src="./art/chip8.png" alt="" width="240" height="120">
-        <div><h3>CHIP-8 에뮬레이터</h3><p>레트로 게임을 즐기고 직접 롬을 열어 보세요.</p></div>
-      </a>
-      <a href="https://christian289-playground.github.io/dotnetwasm-inspector/">
+        <div>
+          <h3><a class="launch" href="https://christian289-playground.github.io/dotnetwasm-chip8/">CHIP-8 에뮬레이터</a>
+            <a class="wiki" href="https://en.wikipedia.org/wiki/CHIP-8" hreflang="en" aria-label="CHIP-8 위키백과 (영어)">위키</a></h3>
+          <p>레트로 게임을 즐기고 직접 <a href="https://en.wikipedia.org/wiki/ROM_image" hreflang="en">롬</a>을 열어 보세요.</p>
+        </div>
+      </article>
+      <article>
         <img src="./art/inspector.png" alt="" width="240" height="120">
-        <div><h3>DLL 분석기</h3><p>.NET 파일의 타입과 메서드를 살펴보세요.</p></div>
-      </a>
-      <a href="https://christian289-playground.github.io/dotnetwasm-playground/">
+        <div>
+          <h3><a class="launch" href="https://christian289-playground.github.io/dotnetwasm-inspector/">DLL 분석기</a>
+            <a class="wiki" href="https://ko.wikipedia.org/wiki/동적_링크_라이브러리" aria-label="DLL 위키백과">위키</a></h3>
+          <p>.NET 파일의 타입과 메서드를 살펴보세요.</p>
+        </div>
+      </article>
+      <article>
         <img src="./art/playground.png" alt="" width="240" height="120">
-        <div><h3>C# 플레이그라운드</h3><p>코드를 작성하고 실행 결과를 바로 확인하세요.</p></div>
-      </a>
+        <div>
+          <h3><a class="launch" href="https://christian289-playground.github.io/dotnetwasm-playground/">C# 플레이그라운드</a></h3>
+          <p>코드를 작성하고 실행 결과를 바로 확인하세요.</p>
+        </div>
+      </article>
     </div>
     <section class="notes" aria-labelledby="notes">
       <h2 id="notes">개발 노트</h2>
       <div class="rendering">
         <div>
           <h3>3D는 무엇으로 그리나요?</h3>
-          <p>설계와 시뮬레이션 8개는 <strong>Three.js의 WebGLRenderer</strong>로 그립니다.
-            브라우저의 WebGL 2를 통해 카메라, 조명, 재질을 적용합니다.
-            Blazor는 쓰지 않고 .NET 11에서 계산한 결과를 JavaScript로 화면에 반영합니다.</p>
+          <p>설계와 시뮬레이션 8개는 <strong><a href="https://github.com/mrdoob/three.js/releases" title="Three.js 다운로드">Three.js</a>의 <a href="https://threejs.org/docs/pages/WebGLRenderer.html">WebGLRenderer</a></strong>로 그립니다.
+            브라우저의 <a href="https://developer.mozilla.org/ko/docs/Web/API/WebGL_API">WebGL 2</a>를 통해 카메라, 조명, 재질을 적용합니다.
+            Blazor는 쓰지 않고 .NET 11에서 계산한 결과를 <a href="https://ko.wikipedia.org/wiki/자바스크립트">JavaScript</a>로 화면에 반영합니다.</p>
           <p>예를 들어 맞춤 제작소에서 물병에 맞춰 컵 홀더를 만들면, 아래 세 단계가 이어집니다.</p>
         </div>
         <ol>
-          <li><strong>모형 읽기</strong> <span>SimReady</span>
-            <p>Three.js의 <code>GLTFLoader</code>와 <code>MeshoptDecoder</code>로 압축된 GLB를 열고 물병의 크기를 구합니다.</p></li>
-          <li><strong>치수 계산과 형상 생성</strong> <span>C# · Sculta</span>
-            <p>C#이 지름과 여유 간격으로 설계 치수를 계산합니다. Rust로 만든 Sculta가 WebAssembly에서 삽입 공간과 나사 구멍을 깎아 입체를 만듭니다.</p></li>
+          <li><strong>모형 읽기</strong> <span><a href="https://huggingface.co/datasets/nvidia/simready-assets" title="NVIDIA SimReady 원본 모델 다운로드">SimReady</a></span>
+            <p>Three.js의 <a href="https://threejs.org/docs/pages/GLTFLoader.html"><code>GLTFLoader</code></a>와 <a href="https://github.com/zeux/meshoptimizer"><code>MeshoptDecoder</code></a>로 압축된 <a href="https://www.khronos.org/gltf/">GLB</a>를 열고 물병의 크기를 구합니다.</p></li>
+          <li><strong>치수 계산과 형상 생성</strong> <span>C# · <a href="https://github.com/wrong-nebula/sculta/releases" title="Sculta 다운로드">Sculta</a></span>
+            <p>C#이 지름과 여유 간격으로 설계 치수를 계산합니다. <a href="https://rustup.rs/" title="Rust 설치">Rust</a>로 만든 Sculta가 WebAssembly에서 삽입 공간과 나사 구멍을 깎아 입체를 만듭니다.</p></li>
           <li><strong>화면에 그리기</strong> <span>Three.js</span>
             <p>물병과 홀더를 같은 장면에 배치합니다. 시점을 돌릴 때는 카메라만 움직이고, 설계 치수가 바뀔 때 형상을 다시 만듭니다.</p></li>
         </ol>
@@ -111,27 +158,27 @@
       <div class="notebook">
         <details open>
           <summary>목록 페이지가 가벼운 이유</summary>
-          <p>이 저장소는 실험을 실행하지 않습니다. <a href="https://github.com/christian289-playground/dotnetwasm-toy/blob/master/site/index.html">목록 HTML</a>과 CSS, 미리 만든 표지만 전송합니다.
-            카드를 열어야 해당 앱의 런타임과 모델을 받습니다. 그래서 모래를 그리러 온 사람이 C# 컴파일러까지 내려받을 필요가 없습니다.</p>
-          <p>표지는 실시간 3D 화면이 아닙니다. <code>CSS Grid</code>로 넓은 화면의 첫 두 카드를 크게 배치하고, 화면이 좁아지면 두 열에서 한 열로 바꿉니다.
-            분류 이동과 이 노트의 펼치기 기능도 별도 스크립트 없이 HTML로 동작합니다.</p>
+          <p>이 저장소는 실험을 실행하지 않습니다. <a href="https://ko.wikipedia.org/wiki/HTML">HTML</a>과 <a href="https://ko.wikipedia.org/wiki/CSS">CSS</a>, 미리 만든 표지만 전송합니다.
+            카드를 열어야 해당 앱의 런타임과 모델을 받습니다. 그래서 모래를 그리러 온 사람이 C# <a href="https://ko.wikipedia.org/wiki/컴파일러">컴파일러</a>까지 내려받을 필요가 없습니다.</p>
+          <p>표지는 실시간 3D 화면이 아닙니다. <a href="https://developer.mozilla.org/ko/docs/Web/CSS/CSS_grid_layout"><code>CSS Grid</code></a>로 넓은 화면의 첫 두 카드를 크게 배치하고, 화면이 좁아지면 두 열에서 한 열로 바꿉니다.
+            분류 이동과 이 노트의 펼치기 기능도 별도 스크립트 없이 HTML로 동작합니다. <a href="https://github.com/christian289-playground/dotnetwasm-toy/blob/master/site/index.html">목록 소스 보기</a></p>
         </details>
         <details>
           <summary>레이 트레이서도 WebGL을 쓰나요?</summary>
           <p>레이 트레이서는 C#이 카메라에서 광선을 쏘고 반사와 굴절을 따라가며 픽셀 색을 계산합니다.
-            모래와 CHIP-8도 C#이 한 화면 분량의 색을 결정합니다. 세 앱은 완성한 RGBA 버퍼를 JavaScript에서 <code>ImageData</code>로 읽어 2D 캔버스에 한 번에 그립니다.</p>
-          <p>픽셀마다 C#과 JavaScript를 오가는 비용을 피하는 방식입니다. 레이 트레이서에서는 같은 장면을 인터프리터와 사전 컴파일(AOT)로 렌더링해 같은 기기에서 계산 속도를 비교할 수 있습니다.</p>
+            모래와 CHIP-8도 C#이 한 화면 분량의 색을 결정합니다. 세 앱은 완성한 <a href="https://ko.wikipedia.org/wiki/RGBA_색_공간">RGBA</a> 버퍼를 JavaScript에서 <a href="https://developer.mozilla.org/ko/docs/Web/API/ImageData"><code>ImageData</code></a>로 읽어 <a href="https://developer.mozilla.org/ko/docs/Web/API/Canvas_API">2D 캔버스</a>에 한 번에 그립니다.</p>
+          <p>픽셀마다 C#과 JavaScript를 오가는 비용을 피하는 방식입니다. 레이 트레이서에서는 같은 장면을 <a href="https://ko.wikipedia.org/wiki/인터프리터">인터프리터</a>와 <a href="https://en.wikipedia.org/wiki/Ahead-of-time_compilation" hreflang="en">사전 컴파일(AOT)</a>로 렌더링해 같은 기기에서 계산 속도를 비교할 수 있습니다.</p>
         </details>
         <details>
           <summary>계산과 파일 처리는 어디서 하나요?</summary>
-          <p>앱은 <code>Microsoft.NET.Sdk.WebAssembly</code>로 빌드합니다. JavaScript가 .NET 런타임을 시작하고 <code>JSExport</code>로 공개한 C# 메서드를 호출합니다.
-            예를 들어 DLL 분석기는 파일을 업로드하거나 실행하지 않고 브라우저 메모리에서 메타데이터만 읽습니다.</p>
-          <p>플레이그라운드는 별도 웹 작업자에서 Roslyn으로 코드를 컴파일합니다. 무한 반복에 빠지면 작업자를 종료해 화면을 계속 쓸 수 있습니다.
+          <p>앱은 <a href="https://learn.microsoft.com/ko-kr/aspnet/core/client-side/dotnet-interop/wasm-browser-app?view=aspnetcore-11.0"><code>Microsoft.NET.Sdk.WebAssembly</code></a>로 빌드합니다. JavaScript가 .NET 런타임을 시작하고 <a href="https://learn.microsoft.com/ko-kr/dotnet/api/system.runtime.interopservices.javascript.jsexportattribute?view=net-11.0"><code>JSExport</code></a>로 공개한 C# 메서드를 호출합니다.
+            예를 들어 DLL 분석기는 파일을 업로드하거나 실행하지 않고 브라우저 메모리에서 <a href="https://ko.wikipedia.org/wiki/메타데이터">메타데이터</a>만 읽습니다.</p>
+          <p>플레이그라운드는 별도 <a href="https://developer.mozilla.org/ko/docs/Web/API/Web_Workers_API">웹 작업자</a>에서 <a href="https://github.com/dotnet/roslyn">Roslyn</a>으로 코드를 컴파일합니다. 무한 반복에 빠지면 작업자를 종료해 화면을 계속 쓸 수 있습니다.
             작업자는 보안 격리 장치가 아니므로 직접 작성했거나 내용을 이해한 코드만 실행하세요.</p>
         </details>
         <details>
           <summary>목록을 어떻게 빌드하고 배포하나요?</summary>
-          <p>목록과 13개 앱은 각각 독립적인 GitHub Pages 사이트입니다. 목록 저장소를 내려받은 뒤 Node.js 24.2 이상과 Chrome이 설치된 환경에서 실행합니다.</p>
+          <p>목록과 13개 앱은 각각 독립적인 <a href="https://docs.github.com/ko/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> 사이트입니다. 목록 저장소를 내려받은 뒤 <a href="https://nodejs.org/ko/download" title="Node.js 다운로드">Node.js</a> 24.2 이상과 <a href="https://www.google.com/intl/ko/chrome/" title="Chrome 다운로드">Chrome</a>이 설치된 환경에서 <a href="https://docs.npmjs.com/downloading-and-installing-node-js-and-npm">npm</a>으로 실행합니다.</p>
           <pre><code>npm ci --ignore-scripts
 npm run build
 npm test
@@ -154,8 +201,7 @@ npm start</code></pre>
     </section>
     <footer>
       <span>.NET 11 · WebAssembly</span>
-      <span>3D 모델링 <a href="https://github.com/wrong-nebula/sculta">Sculta</a> ·
-        원본 <a href="https://huggingface.co/datasets/nvidia/simready-assets">NVIDIA SimReady</a> ·
+      <span>3D 모델링 Sculta · 원본 NVIDIA SimReady ·
         <a href="https://huggingface.co/datasets/codepawl/simready-glb">codepawl GLB 변환본</a>
         (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</span>
     </footer>
