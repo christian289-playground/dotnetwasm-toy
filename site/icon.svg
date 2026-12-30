@@ -1,7 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
-  <path fill="#cebaff" d="M18 1 33 9 18 17 3 9Z"/>
-  <path fill="#a481ff" d="M3 11 17 18.5V35L3 27.5Z"/>
-  <path fill="#805af0" d="M33 11 19 18.5V35L33 27.5Z"/>
-  <path fill="#43318a" d="m18 5 7.5 4L18 13l-7.5-4Z"/>
-  <path fill="#101116" d="m3 17 6 3.25v5.5L3 22.5ZM33 17l-6 3.25v5.5l6-3.25Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img">
+  <title>AI WASM Lab</title>
+  <path fill="#d9c8ff" d="M18 0 34 7.5 18 15 2 7.5Z"/>
+  <path fill="#50339f" d="m18 4 7.5 3.5L18 11l-7.5-3.5Z"/>
+  <g transform="translate(2 9) skewY(25)">
+    <path fill="#b49aff" d="M0 0h15.25v19H0z"/>
+    <path fill="#191331" fill-rule="evenodd" d="M1 16.5 5.5 2.5h4.25l4.5 14h-3.7l-.8-2.9H5.5l-.8 2.9Zm5.3-5.9H9L7.65 5.8Z"/>
+  </g>
+  <g transform="translate(34 9) skewY(-25)">
+    <path fill="#9372fc" d="M0 0h-15.25v19H0z"/>
+    <path fill="#191331" d="M-13 2.5h10.75v3.2h-3.6v7.6h3.6v3.2H-13v-3.2h3.6V5.7H-13Z"/>
+  </g>
 </svg>

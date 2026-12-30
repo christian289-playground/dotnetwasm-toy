@@ -7,6 +7,7 @@ h2 span { font: 14px var(--mono); color: var(--accent); }
 .headline h1 { font-size: clamp(33px, 4.3vw, 52px); font-weight: 750; letter-spacing: -.055em; }
 .headline span { color: var(--accent); }
 .headline p { color: #b0b4c5; margin-top: 12px; font-size: clamp(15px, 1.5vw, 17px); }
+.headline small { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
 .gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; }
 .gallery a {
   grid-column: span 2; border-radius: 17px; overflow: hidden; background: var(--panel);

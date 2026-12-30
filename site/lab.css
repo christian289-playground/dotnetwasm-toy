@@ -38,7 +38,7 @@ main { padding: 40px 0 64px; }
 @media (max-width: 660px) {
   main, .bar-content { width: calc(100% - 32px); }
   .brand { font-size: 19px; gap: 8px; }
-  .brand img { width: 28px; height: 28px; }
+  .brand img { width: 32px; height: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
