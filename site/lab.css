@@ -19,6 +19,29 @@
 body, h1, h2, h3, p { margin: 0; }
 ::selection { color: #fff; background: #6349bf; }
 a { color: inherit; text-decoration: none; }
+/* One description serves assistive technology and the visual hint. */
+a[aria-description]:is(:hover, :focus-visible) { anchor-name: --link; anchor-scope: --link; }
+a[aria-description]::after {
+  position: fixed; z-index: 2; pointer-events: none;
+  position-anchor: --link; position-area: top; position-try-fallbacks: flip-block;
+  box-sizing: border-box; width: max-content; max-width: min(20rem, 100% - 24px); margin: 8px 12px;
+  padding: 9px 13px; border: 1px solid #b29aff80; border-radius: 9px;
+  background: #272538; color: var(--text); box-shadow: 0 5px 20px #0006;
+  font: 500 14px/1.55 system-ui, sans-serif; letter-spacing: -.02em;
+  white-space: normal; text-align: left; text-wrap: balance;
+}
+@supports not (position-area: top) {
+  a[aria-description]::after { inset: auto 0 12px; margin-inline: auto; }
+}
+a[aria-description]:focus-visible::after { content: attr(aria-description) / ""; }
+@media (hover: hover) {
+  a[aria-description]:hover::after {
+    content: attr(aria-description) / "";
+    animation: hint-in .12s ease-out .25s backwards;
+  }
+  body:has(a:hover) a:focus-visible:not(:hover)::after { content: none; }
+}
+@keyframes hint-in { from { opacity: 0; } to { opacity: 1; } }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 main, .bar-content { width: min(calc(100% - 80px), 1160px); margin: 0 auto; }
 main { padding: 40px 0 64px; }

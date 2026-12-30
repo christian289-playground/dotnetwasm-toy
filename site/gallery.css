@@ -16,11 +16,12 @@ h2 span { font: 14px var(--mono); color: var(--accent); }
 .headline small { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
 .gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; }
 .gallery article {
-  position: relative; grid-column: span 2; border-radius: 17px; overflow: hidden; background: var(--panel);
-  box-shadow: 0 0 0 1px #ffffff12; transition: transform .2s ease, box-shadow .2s;
+  /* A transform here would trap fixed tooltips inside the clipped card. */
+  position: relative; top: 0; grid-column: span 2; border-radius: 17px; overflow: hidden; background: var(--panel);
+  box-shadow: 0 0 0 1px #ffffff12; transition: top .2s ease, box-shadow .2s;
 }
 .gallery article:nth-child(-n+2) { grid-column: span 3; }
-.gallery article:has(.launch:is(:hover,:focus-visible)) { transform: translateY(-3px); box-shadow: 0 0 0 1px #aa8aff9e, 0 10px 32px #0003; }
+.gallery article:has(.launch:is(:hover,:focus-visible)) { top: -3px; box-shadow: 0 0 0 1px #aa8aff9e, 0 10px 32px #0003; }
 /* Keep the cover and unused card space clickable without nesting reference links. */
 .launch::before { content: ''; position: absolute; inset: 0; }
 .gallery .wiki, .gallery p a { position: relative; }
@@ -32,9 +33,9 @@ h2 span { font: 14px var(--mono); color: var(--accent); }
 .gallery h3::after {
   content: ''; width: 23px; height: 23px; flex: none; margin-left: auto; background: #979bae;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19 18 6M6 6h12v12'/%3E%3C/svg%3E") center/contain no-repeat;
-  transition: transform .2s, background .2s;
+  transform: translateX(-2px); transition: transform .2s, background .2s;
 }
-.gallery h3:has(.launch:is(:hover,:focus-visible))::after { background: var(--accent); transform: translate(2px, -2px); }
+.gallery h3:has(.launch:is(:hover,:focus-visible))::after { background: var(--accent); transform: translateY(-2px); }
 .gallery p { color: var(--muted); margin-top: 6px; font-size: 14px; }
 .notes { margin-top: 52px; font-size: 15px; line-height: 1.8; }
 .notes h2 { font-size: 26px; }
